@@ -1,0 +1,713 @@
+/* ========== RESET NHẸ ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+   background-image: url("../images/background.png");
+  background-size: cover;         /* phủ toàn màn hình */
+  background-position: center;     /* căn giữa ảnh */
+  background-repeat: no-repeat;    /* không lặp */
+  background-attachment: fixed;    /* tạo cảm giác cố định */
+  min-height: 100vh;
+  color: #1f2933;
+}
+
+/* ========== KHUNG CHÍNH ========== */
+.app-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+/* ========== HEADER ========== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title-block h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #111827;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+.score-pill {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #064e3b;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.45);
+}
+
+/* ========== VÙNG ĐIỀU KHIỂN ========== */
+.controls-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  margin-bottom: 20px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #374151;
+}
+
+.control-item span {
+  margin-bottom: 2px;
+}
+
+.control-item select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background-color: #f9fafb;
+}
+
+.control-item select:focus {
+  outline: none;
+  border-color: #fb7185;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.35);
+}
+
+/* ========== NÚT CHUNG ========== */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.08s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease, opacity 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #fb7185, #f97316);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(248, 113, 113, 0.6);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+  opacity: 0.95;
+}
+
+/* ========== VÙNG CÂU HỎI ========== */
+.question-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* mỗi câu là 1 thanh ngang */
+.question-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  padding: 10px 14px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+  border: 2px solid rgba(251, 146, 60, 0.35);
+
+  /* để gắn background hình bên phải */
+  position: relative;
+  overflow: hidden;
+}
+
+/* trạng thái sau khi chấm */
+.correct-card {
+  border-color: rgba(52, 211, 153, 0.8);
+}
+
+.wrong-card,
+.unanswered-card {
+  background: #fef2f2 !important;      /* mềm – nhẹ – pastel */
+  border-color: #ef4444 !important;     /* đỏ mềm */
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.22);
+  transform: scale(1.0);
+  opacity: 1;                            /* đảm bảo không mờ */
+  transition: 0.25s ease;
+}
+
+/* ===== HÌNH NỀN ĐÚNG / SAI (cam & dâu) ===== */
+.question-card.correct-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;          /* chiếm ~1/3 bên phải */
+  height: 100%;
+
+  background-image: url("../images/correct.png");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+
+  opacity: 0.28;       /* mờ nhẹ để không che chữ */
+  pointer-events: none;
+}
+
+.question-card.wrong-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35%;
+  height: 100%;
+
+  background-image: url("../images/wrong.png");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* mobile: thu nhỏ / mờ hơn 1 chút */
+@media (max-width: 640px) {
+  .question-card.correct-card::after,
+  .question-card.wrong-card::after {
+    width: 30%;
+    opacity: 0.2;
+  }
+}
+
+.q-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.q-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.question-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.question-text {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ea580c;
+  letter-spacing: 0.03em;
+}
+
+/* ========== VÙNG TRẢ LỜI ========== */
+.answer-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.answer-input {
+  font-size: 28px;
+  width: 130px;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 2px solid #d1d5db;
+  background-color: #f9fafb;
+}
+
+/* BẢNG NÚT ĐÁP ÁN (SỐ HOẶC < = >) */
+.choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.choice-buttons button {
+  min-width: 70px;
+  height: 56px;
+  font-size: 24px;
+  border-radius: 14px;
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(248, 113, 113, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+/* nút đang được chọn */
+.choice-buttons button.choice-selected {
+  background: #fb7185;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(248, 113, 113, 0.7);
+}
+
+.feedback {
+  min-height: 18px;
+  font-size: 14px;
+}
+
+.choice-buttons button:hover {
+  background: #fecaca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(248, 113, 113, 0.6);
+}
+
+.choice-buttons button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(248, 113, 113, 0.4);
+}
+
+/* ========== HÀNG DƯỚI: TRẢ LỜI + FEEDBACK ========== */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.feedback {
+  min-height: 24px;
+  font-size: 18px;
+}
+
+/* màu được JS gắn qua class */
+.feedback.correct {
+  color: #16a34a;
+}
+
+.feedback.wrong {
+  color: #dc2626;
+}
+
+/* ========== FOOTER ========== */
+.app-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #374151;
+  opacity: 0.85;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .question-card {
+    padding: 20px 16px 16px;
+  }
+
+  .question-text {
+    font-size: 26px;
+  }
+
+  .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-panel {
+    margin-bottom: 16px;
+  }
+
+  .score-pill {
+    align-self: flex-end;
+  }
+}
+
+/* ========== KHU LỊCH SỬ ========== */
+.history-section {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 12px 16px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.history-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  background: #fecaca;
+  color: #b91c1c;
+}
+
+.history-list {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 4px;
+  border-top: 1px dashed #e5e7eb;
+  padding-top: 6px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px dashed #f3f4f6;
+  font-size: 12px;
+}
+
+.history-main {
+  flex: 1;
+  margin-right: 8px;
+}
+
+.history-meta {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.history-tag {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+.history-tag-ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.history-tag-bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* === Màu tách 2 vế so sánh === */
+.compare-left,
+.compare-right {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 32px;
+  font-weight: 800;
+  border-radius: 14px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* xanh nhạt cho vế trái */
+.compare-left {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+/* tím nhạt cho vế phải */
+.compare-right {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+/* dấu ? to, đậm, nổi bật */
+.compare-symbol {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ea580c;
+  padding: 0 12px;
+}
+
+/* nút Back cho nhóm sắp xếp */
+.choice-buttons button.choice-back {
+  min-width: 56px;
+  height: 44px;
+  font-size: 18px;
+  border-radius: 12px;
+  background: #e5e7eb;
+  color: #374151;
+  box-shadow: 0 2px 5px rgba(148, 163, 184, 0.6);
+}
+
+.choice-buttons button.choice-back:hover {
+  background: #d1d5db;
+}
+
+/* Dòng mô tả "Sắp xếp tăng dần / giảm dần" */
+.sequence-desc {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Dòng dãy số chính – to, cam, nổi bật */
+.sequence-source-strong {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ea580c;
+  letter-spacing: 0.04em;
+}
+
+/* === Nút chấm điểm dưới cùng === */
+.grade-wrapper {
+  margin: 16px 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Nút chấm điểm to hơn bình thường */
+.btn-grade-big {
+  font-size: 18px;
+  padding: 14px 40px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(248, 113, 113, 0.65);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Trên mobile, cho nút rộng hơn một chút */
+@media (max-width: 640px) {
+  .btn-grade-big {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+}
+.correct-card {
+  border-color: red !important;
+}
+/* Làm câu đúng nổi bật hơn */
+.correct-card {
+  border-color: #22c55e !important;        /* xanh lá tươi */
+  background: linear-gradient(
+    90deg,
+    rgba(34, 197, 94, 0.12),
+    rgba(255, 255, 255, 0)
+  );                                       /* ánh sáng xanh mờ từ trái sang phải */
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+  transform: scale(1.01);                  /* hơi phóng lớn 1% */
+  transition: 0.25s ease;
+}
+
+/* Icon hình nền đúng bên phải vẫn giữ nguyên */
+.correct-card::after {
+  opacity: 0.45;                            /* tăng độ hiện rõ */
+}
+
+.wrong-card {
+  border-color: blue !important;
+}
+.wrong-card {
+  border-color: #ef4444 !important;        /* đỏ cảnh báo */
+  background: linear-gradient(
+    90deg,
+    rgba(239, 68, 68, 0.12),
+    rgba(255, 255, 255, 0)
+  );
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+  transform: scale(1.0);
+  transition: 0.25s ease;
+}
+
+/* Icon buồn bên phải — tăng nhẹ độ hiện */
+.wrong-card::after {
+  opacity: 0.40;
+}
+
+.feedback.correct {
+  color: #16a34a !important;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.feedback.wrong {
+  color: #dc2626 !important;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.correct-card {
+  animation: correctFlash 0.6s ease-out;
+}
+
+/* ===== CÂU TRẢ LỜI ĐÚNG – NỀN XANH ===== */
+.correct-card {
+  background: #ecfdf5 !important; /* xanh lá nhạt */
+  border-color: #22c55e !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+  transform: scale(1.01);
+  transition: 0.25s ease;
+}
+
+/* Ánh sáng xanh dịu từ bên trái */
+.correct-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(34, 197, 94, 0.18),
+    rgba(255, 255, 255, 0)
+  );
+  pointer-events: none;
+}
+
+/* Giữ hình cam–dâu vui */
+.correct-card::after {
+  background-image: url("../images/correct.png");
+  opacity: 0.45;
+}
+/* ===== HIỆU ỨNG CHO MỖI CÂU HỎI ===== */
+
+/* Hover: nâng lên nhẹ, bóng rõ hơn */
+.question-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+  transition: 0.18s ease;
+  cursor: pointer;
+}
+
+/* Khi click: nén xuống nhẹ */
+.question-card:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+}
+
+/* Trong trạng thái ĐÚNG hoặc SAI, hiệu ứng hover nhẹ hơn để tránh rối mắt */
+.correct-card:hover,
+.wrong-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== THỐNG KÊ THEO DẠNG TOÁN ===== */
+.history-stats {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #e5e7eb;
+  font-size: 12px;
+  color: #374151;
+}
+
+.history-stats-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.history-stats-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;              /* tên dạng & % sát nhau hơn */
+  padding: 2px 0;
+}
+
+.history-stats-row span:first-child {
+  font-weight: 600;
+}
+
+.history-stats-row span:last-child {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  color: #111827;
+}
+
+
+.history-stats-row span:first-child {
+  font-weight: 600;
+}
+
+.history-stats-row span:last-child {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: #111827;
+}
+
+/* ===== THỜI GIAN LUYỆN TẬP & TỐC ĐỘ TRUNG BÌNH ===== */
+.session-time {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #374151;
+}
+
+#online-timer {
+  font-weight: 600;
+}
+
+#avg-time-per-question {
+  margin-left: 4px;
+  color: #6b7280;
+}
+

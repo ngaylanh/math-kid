@@ -1,0 +1,155 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Toán lớp 1</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+
+<body>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Toán lớp 1</h1>
+        <p class="subtitle">Học, làm gì có chuyện chơi -_-" </p>
+      </div>
+      <div id="score" class="score-pill">Đúng 0/0</div>
+    </header>
+
+    <!-- Vùng cấu hình (cho bố mẹ) -->
+    <section id="controls" class="controls-panel">
+  <div class="control-row">
+    <label class="control-item">
+      <span>Dạng bài</span>
+      <select id="group-select">
+        <option value="all">Tất cả dạng bài</option>
+        <option value="compare">So sánh / Điền dấu</option>
+        <option value="sequence">Dãy số / Sắp xếp</option>
+        <option value="arith">Cộng – Trừ / Tìm số</option>
+      </select>
+    </label>
+
+
+    <label class="control-item">
+      <span>Phạm vi</span>
+      <select id="range-select">
+        <option value="10">0 – 10</option>
+        <option value="100">0 – 100</option>
+      </select>
+    </label>
+
+    <label class="control-item">
+      <span>Độ khó</span>
+      <select id="difficulty-select">
+        <option value="HARD">Khó</option>
+        <option value="EASY">Dễ / Trung bình</option>
+      </select>
+    </label>
+
+
+
+      <!-- Số câu hỏi -->
+    <label class="control-item">
+      <span>Số câu</span>
+      <select id="question-count-select">
+        <option value="5" selected>5 câu</option>
+        <option value="10" >10 câu</option>
+        <option value="15">15 câu</option>
+        <option value="20">20 câu</option>
+      </select>
+    </label>
+    <!-- Bài mới 10 câu -->
+    <button id="next-btn" class="btn btn-primary">
+      Bài mới (10 câu)
+    </button>
+
+    
+  </div>
+</section>
+
+
+    <!-- Vùng bé làm bài -->
+    <main id="question-area" class="question-area">
+      <div class="question-card">
+        <div class="question-title">Câu hỏi</div>
+
+        <div id="question-text" class="question-text">4 + 3 = ?</div>
+
+        <div id="answer-area" class="answer-area">
+          <!-- input thật ra đang ẩn khi dùng trắc nghiệm,
+               nhưng vẫn giữ để code JS hiện tại dùng -->
+          <input id="answer-input" type="text" class="answer-input" />
+          <div id="choice-buttons" class="choice-buttons"></div>
+        </div>
+
+        <div class="bottom-row">
+          <button id="submit-btn" class="btn btn-secondary">
+            Chấm điểm 10 câu
+          </button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      </div>
+    </main>
+
+
+
+
+
+
+    <!-- Nút chấm điểm to, nằm dưới cùng – căn giữa -->
+    <div class="grade-wrapper">
+      <button id="grade-btn" class="btn btn-primary btn-grade-big">
+        CHẤM ĐIỂM
+      </button>
+    </div>
+
+    <!-- Lịch sử làm bài cho bố/mẹ xem -->
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Lịch sử làm bài</h2>
+        <div class="history-actions">
+          <button id="refresh-history-btn" class="btn btn-secondary btn-sm">
+            Làm mới
+          </button>
+          <button
+            id="clear-history-btn"
+            class="btn btn-secondary btn-sm btn-danger"
+          >
+            Xoá toàn bộ lịch sử
+          </button>
+        </div>
+      </div>
+
+    <!-- DÒNG THỜI GIAN LUYỆN TẬP & TRUNG BÌNH / CÂU -->
+      <div id="session-time" class="session-time">
+        <span id="online-timer">Thời gian luyện tập: 0 giây</span>
+        <span id="avg-time-per-question"></span>
+      </div>
+
+       <!-- THỐNG KÊ THEO DẠNG TOÁN -->
+      <div id="history-stats" class="history-stats"></div>
+       <!-- DANH SÁCH LỊCH SỬ CHI TIẾT -->
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Ba/mẹ có thể đổi nhóm bài, phạm vi, độ khó ở phía trên.</span>
+    </footer>
+  </div>
+
+  <!-- Utils + lịch sử -->
+<script src="src/utils.js"></script>
+<script src="src/history.js"></script>
+
+<!-- Các nhóm bài -->
+<script src="src/groups/group1_compare.js"></script>
+<script src="src/groups/group2_sort.js"></script>
+<script src="src/groups/group3_arith.js"></script>
+<script src="src/groups/group4_missing.js"></script>
+<script src="src/groups/group5_sign.js"></script>
+<script src="src/groups/group6_sequence.js"></script>
+<script src="src/groups/group8_match.js"></script>
+<!-- (nếu muốn dùng group9) -->
+<!-- <script src="src/groups/group9_sequence.js"></script> -->
+
+<!-- Cuối cùng: app.js -->
+<script src="src/app.js"></script>
+</body>
